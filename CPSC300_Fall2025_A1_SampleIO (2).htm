@@ -1,0 +1,169 @@
+<html><head>
+
+
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="ROBOTS" content="NOINDEX,NOFOLLOW">
+    <title>
+    </title><script language="JavaScript"><!--
+	var g_lngSnippetCount;
+
+	g_lngSnippetCount = 0;
+
+	function ConfirmDelete(strItem){
+		if(confirm('Are you sure you want to delete the ' + strItem + '?')){
+			return true;
+		}
+		else{
+			return false;
+		}
+	}
+//--></script><link rel="stylesheet" type="text/css" href="a2SampleIO_files/styles.css">
+  </head><body topmargin="0" rightmargin="0" leftmargin="0" class="default" marginheight="0" marginwidth="0">
+    <table width="100%" border="0" cellpadding="0" cellspacing="0">
+      <tbody><tr>
+        <td valign="top" width="100%">
+          <table class="default" width="100%" border="0" cellpadding="0" cellspacing="0">
+            <tbody><tr>
+              <td width="100%">
+						<!-- BEGINNING OF CACHE CONTENTS -->
+
+<!--<name>script</name><name>page_body</name>--><script language="JavaScript">
+		var lngPageId = 14139;
+	</script><table width="100%" border="0" cellpadding="0" cellspacing="10"><tbody><tr><td valign="top" width="100%"><table width="100%" border="0" cellpadding="0" cellspacing="0"><tbody><tr><td width="100%"><span class="default">
+<h2>Sample I/O for Assignment 1</h2>
+<p><font size="3"> The intent of this sample I/O is so that you have something
+  to check your own program's behaviour with as you proceed. It's easy to see
+  when an event is happening one cycle too early or late, for example, when you
+  have a data set and results for comparison.</font></p>
+<p><font size="3">Please look at this carefully and see the notes below the output
+  (please!) for allowable variations. Some things here definitely need to be here
+  (e.g. this is how your events should unfold, and shows the correct timing for
+  everything as specified in the assignment), while a few can be done in different
+  ways. <b>In general, though, please make your output as much like this as possible
+  to make life easy on the markers.</b></font></p>
+<p><font size="3">In my model solution, the input: </font></p>
+<font size="3">
+<pre>18 E 2
+18 W 3
+19 E 28
+20 W 19
+20 E 36
+21 W 1
+24 E 10</pre>
+Generates the following output:
+<pre>Simulation begins...
+
+Time  18: 28064212 (Emergency) arrives
+Time  18: 28064212 (Priority 1) enters waiting room
+Time  18: 28064212 (Priority 1) starts treatment (waited 0, 2 rm(s) remain)
+Time  18: 28064213 (Walk-In) arrives
+Time  18: 28064213 starts assessment (waited 0)
+Time  19: 28064214 (Emergency) arrives
+Time  19: 28064214 (Priority 1) enters waiting room
+Time  19: 28064214 (Priority 1) starts treatment (waited 0, 1 rm(s) remain)
+Time  20: 28064212 (Priority 1) finishes treatment
+Time  20: 28064215 (Walk-In) arrives
+Time  20: 28064216 (Emergency) arrives
+Time  20: 28064216 (Priority 1) enters waiting room
+Time  20: 28064216 (Priority 1) starts treatment (waited 0, 0 rm(s) remain)
+Time  21: 28064217 (Walk-In) arrives
+Time  22: 28064213 assessment completed  (Priority now 3)
+Time  22: 28064213 (Priority 3) enters waiting room
+Time  22: 28064215 starts assessment (waited 2)
+Time  23: 28064212 (Priority 1, waited 0) admitted to Hospital
+Time  23: 28064212 (Priority 1) departs, 1 rm(s) remain
+Time  23: 28064213 (Priority 3) starts treatment (waited 1, 0 rm(s) remain)
+Time  24: 28064218 (Emergency) arrives
+Time  24: 28064218 (Priority 1) enters waiting room
+Time  26: 28064213 (Priority 3) finishes treatment
+Time  26: 28064215 assessment completed  (Priority now 1)
+Time  26: 28064215 (Priority 1) enters waiting room
+Time  26: 28064217 starts assessment (waited 5)
+Time  27: 28064213 (Priority 3) departs, 1 rm(s) remain
+Time  27: 28064215 (Priority 1) starts treatment (waited 1, 0 rm(s) remain)
+Time  30: 28064217 assessment completed  (Priority now 2)
+Time  30: 28064217 (Priority 2) enters waiting room
+Time  46: 28064215 (Priority 1) finishes treatment
+Time  47: 28064214 (Priority 1) finishes treatment
+Time  49: 28064215 (Priority 1, waited 0) admitted to Hospital
+Time  49: 28064215 (Priority 1) departs, 1 rm(s) remain
+Time  49: 28064218 (Priority 1) starts treatment (waited 25, 0 rm(s) remain)
+Time  52: 28064214 (Priority 1, waited 2) admitted to Hospital
+Time  52: 28064214 (Priority 1) departs, 1 rm(s) remain
+Time  52: 28064217 (Priority 2) starts treatment (waited 22, 0 rm(s) remain)
+Time  53: 28064217 (Priority 2) finishes treatment
+Time  54: 28064217 (Priority 2) departs, 1 rm(s) remain
+Time  56: 28064216 (Priority 1) finishes treatment
+Time  59: 28064216 (Priority 1, waited 0) admitted to Hospital
+Time  59: 28064216 (Priority 1) departs, 2 rm(s) remain
+Time  59: 28064218 (Priority 1) finishes treatment
+Time  62: 28064218 (Priority 1, waited 0) admitted to Hospital
+Time  62: 28064218 (Priority 1) departs, 3 rm(s) remain
+
+...All events complete.  Final Summary:
+
+ Patient Priority   Arrival Assessment   Treatment   Departure  Waiting
+  Number               Time       Time    Required        Time     Time
+-----------------------------------------------------------------------
+28064212        1        18         18           2          23        0
+28064214        1        19         19          28          52        2
+28064215        1        20         22          19          49        3
+28064216        1        20         20          36          59        0
+28064218        1        24         24          10          62       25
+28064217        2        21         26           1          54       27
+28064213        3        18         18           3          27        1
+
+
+Patients seen in total: 7
+Average waiting time per patient : 8.285714
+</pre>
+</font>
+<p><font size="3"> ---- </font></p>
+<p><font size="3"><b>Allowable variations:</b></font></p>
+<ul>
+  <li><font size="3">My event output notes the wait incrementally for a patient
+    as events unfold. Yours does not need to do this, it's just something I found
+    helpful for debugging to see where the waiting was actually happening (and
+    to double check things!)<br>
+    <br>
+    </font></li>
+  <li><font size="3">Your summary has to include all patients but <i>doesn't have
+    to do them in any particular order</i>. Mine does them in order by
+priority
+    (just assuming that you're hoping that waiting times will increase
+as a result
+    of that, but more practically, because we already have to order
+patients by priority and number within that). If some other order works
+better for you, that's fine.<br>
+    <br>
+    </font></li>
+  <li><font size="3">Your summary has to include patient waiting times. I have
+    included all major steps for patients (these are just simply attributes that
+    can be stored in a Patient object and don't add much overhead, but let you
+    see what's going on in more detail. You don't have to have all the other times
+    noted, but again, it helps a lot in debugging (and looks nice :) )<br>
+    <br>
+    </font></li>
+  <li><font size="3">Your summary doesn't have to have the spiffy alignments for
+    titles and data that mine uses, but should be a table aligned in some way
+    that promotes easy reading/comparison.<br>
+    <br>
+    </font></li>
+  <li><font size="3">Again, please try to make your output as much like mine as
+    possible in terms of the reporting of events (aside from the above points).
+    Extra lines for extra events will make it harder for the markers to follow
+    your assignment along. </font></li>
+</ul>
+
+ </span></td></tr></tbody></table></td></tr></tbody></table>
+
+<!-- END OF CACHE CONTENTS -->
+
+
+					</td>
+            </tr>
+          </tbody></table>
+        </td>
+      </tr>
+    </tbody></table>
+  </body></html>

@@ -1,0 +1,199 @@
+
+<!-- saved from url=(0079)http://courses.cs.umanitoba.ca/index.aspx?pri=1&sec=4955&too=30&eve=1&ppa=14093 -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+
+    <meta name="ROBOTS" content="NOINDEX,NOFOLLOW">
+    <title>
+    </title><script language="JavaScript"><!--
+	var g_lngSnippetCount;
+
+	g_lngSnippetCount = 0;
+
+	function ConfirmDelete(strItem){
+		if(confirm('Are you sure you want to delete the ' + strItem + '?')){
+			return true;
+		}
+		else{
+			return false;
+		}
+	}
+//--></script><link rel="stylesheet" type="text/css" href="./a2_appendixhtml_files/styles.asp">
+  </head>
+  <body topmargin="0" rightmargin="0" leftmargin="0" marginheight="0" marginwidth="0" class="default" bgcolor="#B1B18B" link="S00000" vlink="S08080">
+    <table cellpadding="0" cellspacing="0" border="0" width="100%">
+      <tbody><tr>
+        <td width="100%" valign="top">
+          <table cellpadding="0" cellspacing="0" border="0" width="100%" class="default">
+            <tbody><tr>
+              <td width="100%">
+						<!-- BEGINNING OF CACHE CONTENTS -->
+
+<!--<name>script</name><name>page_body</name>--><script language="JavaScript">
+		var lngPageId = 14093;
+	</script><table cellpadding="0" border="0" width="100%" cellspacing="10"><tbody><tr><td width="100%" valign="top"><table cellpadding="0" cellspacing="0" border="0" width="100%"><tbody><tr><td width="100%"><span class="default">
+
+
+<title>Programming Simple Simulations</title>
+
+
+
+<h2>A1 Appendix: Background on Simple Discrete-Event Simulations</h2>
+<p>We use simulation techniques to model the behaviour of complex systems, both
+  natural and man-made. Typically in such systems, we either generate statistics
+  that summarize the performance of the system we are modeling, or use our model
+  to predict the behaviour of some variation of the system.
+</p><p>As an example, consider a bank. People arrive at a bank, go to the teller window,
+  and wait in line for a given time. For such a simulation, we would have a list
+  of arrival information: information about individuals, the time they will arrive
+  at the bank, and the time they take up once given the attention of a teller.
+  In such a scenario, we might want to know how long the average wait was over
+  the whole day, or how much that might decrease if we added a second teller.
+  To do this, we simply simulate the arrival and departure of the various customers,
+  and maintain t he desired information.
+</p><p>Techniques used in simple situations like these are the same as those used
+  in well-known simulation games (SimCity, Civilization,<i> et al.</i>) as well
+  as sophisticated modeling tools used in industrial and resource-management situations.
+</p><p>In our banking example, and in most simulations, time can be divided nicely into time units.  A simple simulation might begin as follows:
+
+</p><ol>
+
+<li>The bank opens at time 0</li>
+<li>Customer 1 arrives at time 10, and goes to the teller</li>
+<li>Customer 2 arrives at time 15, and waits for customer 1</li>
+<li>Customer 3 arrives at time 10, and waits for customer 1 (behind customer 2)</li>
+<li>Customer 1 finishes at time 17, and customer 2 goes to the teller</li>
+  <li><i>And So On</i></li>
+</ol>
+
+
+<p>And we would keep track of whatever information we were interested in over the course of the run (avg. time spent waiting, length of lineup, busiest times of day, etc.).  From an implementation standpoint, we would read the arrival time and the time required at a teller from a data file (these could be generated from a sampling of real data, or predicted using some kind of mathematical model, possibly with random elements).  Once an arrival occurred, we would know exactly when the corresponding departure would happen: the arrival time + the number of time units required at the teller.
+
+</p><p>For obvious reasons, a simulation like this is called a<b> Discrete Event-Driven
+  Simulation</b>. Our arrivals and departures are different kinds of discrete
+  events that occur in our simulated universe. We process events in order of time
+  as they arrive or are created, record whatever information we need from them,
+  and possibly add new events (e.g. in this example, once someone has arrived
+  and has reached the teller - the head of a queue - we know when a departure
+  is going to occur because we know how long they will take with the teller).
+  Note there is no explicit clock modeled in this example - the time of the universe
+  is ticked off by the occurrences of events: for example, given the numbers used
+  above, the first person arrives at time 10. The next event processed happens
+  to be at time 15, and we would simply just jump to that time because that's
+  what happens next. From a philosophical standpoint, nothing happens in the universe
+  that interests us so we just skip over those times (if only life were like that!).
+  On the other hand, simulations where we maintain a clock and use it as the central
+  control mechanism are <b>Time-Driven Simulations</b>. In those types of simulations,
+  we tick the clock ahead once per cycle, and then see what we have to do then.
+</p><p>In general, we make use of an <b>ordered list</b> to hold events that are going
+  to happen, and we order that list by time - so that events that are supposed
+  to happen occur in the order they would in the natural system. When we know
+  predictable events are going to occur (such as our departure events here), we
+  can insert an event into the list at the correct point to allow the departure
+  of the individual at the specified time. If two events are somehow scheduled
+  to occur at the same time, we take whoever arrived first as priority - so our
+  ordered list is really ordered by customer number within time. It turns out
+  in our banking example, as we'll see, the list never gets long enough to make
+  this obvious, but that is indeed how it is ordered.
+</p><p>To program our banking example, we need to set up a data file with arrival
+  times and durations in it. For example, a file might contain the pairs (20,3),
+  (22, 9), (30,6), representing three customers arriving at times 20, 22, and
+  30, and requiring 3, 9, and 6 units of the teller's time respectively. We assume
+  the file is in order by time, since it becomes a lot of extra work in finding
+  the next event if we don't set it up that way (it's not impossible, just a nuisance).
+  Since we don't know in advance when each departure event occurs (we don't know
+  somebody's absolute departure time until they get to the front of the line)
+  we can't have these in the file. Departure events must be generated by the simulator.
+</p><p>To model the lineup in the bank, we construct a <b>queue</b> of bank customers,
+  with each customer being an object containing the time the person arrived, and
+  other information about the person (e.g. how long they will require at the teller,
+  any statistics we may be recording). Whoever is at the "head" of the queue is
+  at the front of the line and is assumed to be at the teller. The others are
+  in order of arrival by nature of the queue.
+</p><p>We also need to represent the future events that are going to happen:  we maintain an event list containing arrival and departure events that will occur at future times.  We maintain this in order by time, and we can simply peel events off in order to
+
+
+advance our simulation.
+
+</p><p><b>Pseudo-Code for the Bank Simulation: </b> <font face="Courier New, Courier, mono" size="2"><br>
+  <br>
+  &nbsp;&nbsp;&nbsp;Initialize Q and Eventlist to be empty <br>
+  &nbsp;&nbsp;&nbsp;read the first arrival event from the data file and put it
+  in the event list<br>
+  &nbsp;&nbsp;&nbsp;//this event has to be an arrival! <br>
+  &nbsp;&nbsp;&nbsp;while eventlist is not empty <br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;take next event from the (time-ordered) event
+  list; <br>
+  &nbsp;&nbsp;&nbsp;&nbsp; if this is an arrival event then <br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Process an Arrival<br>
+  </font><font face="Courier New, Courier, mono" size="2">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;else
+  <br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Process a Departure <br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;endif<br>
+  &nbsp;&nbsp;&nbsp;endwhile </font>
+</p><p>This is the basic event-handling algorithm - now we just need to process arrivals
+  and departures:
+</p><p><i>Process Arrival: </i> <font face="Courier New, Courier, mono" size="2"><br>
+  &nbsp;&nbsp;&nbsp;Add new customer to tail of Q <br>
+  &nbsp;&nbsp;&nbsp;If customer began service right away (i.e. Q was empty) then<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;create a DEPARTURE event (time of
+  departure=current time + service time)<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Insert this in order in the event list
+  ; <br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Record time spent waiting<br>
+  &nbsp;&nbsp;&nbsp;endif<br>
+  &nbsp;&nbsp;&nbsp;If not EOF then<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </font><font face="Courier New, Courier, mono" size="2">Read
+  the next arrival from the file and insert that in the event list<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (time of arrival might be before or after
+  the departure we just generated,<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; so event list needs an ordered insert)<br>
+  &nbsp;&nbsp;&nbsp;endif </font></p><p>Note that it is part of processing an arrival to read the NEXT arrival event.
+  When we get an event from the pending events list, it is either an arrival or
+  a departure. This is because I am NOT pre-loading the events list with all the
+  arrivals from the file. Why would I not do this, since I can tell from the file
+  when every arrival will occur? Well, several reasons. First, the only <b>relevant</b>
+  arrival is the first one remaining in the file, since all the items later in
+  the file <b>have to happen later</b> than that one (i.e. none of the other arrivals
+  could ever happen until the first one is done and over with - at best the next
+  one is the same time as this one in which case it is still processed after the
+  current arrival). So why bother reading them and filling up a data structure,
+  potentially making it very large and inefficient to process, if we don't have
+  to? Secondly, we don't know how big the file is, and anything on secondary storage
+  may be far larger than we have memory to store (one of the major reasons we
+  use files in the first place!). Real-world practicalities force us to take one
+  customer at a time rather than predicting the future arrivals of all of them.
+  So we <b>prime</b> the simulation by starting it off with one event, and let
+  that event generate new ones (see departure, below) or cause new input to be
+  read.
+</p><p> <i>Process Departure:<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</i><font face="Courier New, Courier, mono" size="2">Remove
+  first customer from Q (they are done with the teller)<br>
+  &nbsp;&nbsp;&nbsp;If the Q has not become empty (somebody else is waiting) then<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;create a DEPARTURE event (time of departure=current
+  time + service time)<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Insert this new event in order in the event
+  list ;<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Record time spent waiting<br>
+  &nbsp;&nbsp;&nbsp;endif </font></p><p>In this particular simulation, we could only ever have &lt;=1 arrival and &lt;=1
+  departure in the event list at once, and there are only four possible configurations
+  of the event list. Go through a made-up example to see all this (we will be
+  going over one in class). You'll have more events in your event list in the
+  assignment (there are more types of events and several stages patients must
+  go through) but it is very similar in spirit.
+
+
+
+</p></span></td></tr></tbody></table></td></tr></tbody></table>
+
+<!-- END OF CACHE CONTENTS -->
+
+
+					</td>
+            </tr>
+          </tbody></table>
+        </td>
+      </tr>
+    </tbody></table>
+
+</body></html>
